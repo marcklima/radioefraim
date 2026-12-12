@@ -1,5 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,568 +10,626 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.2/animate.min.css">
 	<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class="mobile-wrap">
-	<div class="mobile clearfix">
-		<header class="header">
-			<span class="ion-ios-navicon pull-left" role="button" tabindex="0" aria-label="Abrir menu"><i></i></span>
-			<span class="title">Início</span>
-			<span class="ion-ios-search pull-right" role="button" tabindex="0" aria-label="Buscar no site"></span>
-			<div class="search">
-				<form method="post">
-					<input type="search" placeholder="Buscar no site..." aria-label="Buscar no site">
-				</form>
-			</div>
-		</header>
-
-		<aside class="sidebar" aria-label="NavegaÃ§Ã£o principal">
-			<div class="sidebar-overlay"></div>
-			<div class="sidebar-content">
-				<div class="top-head">
-					<div class="brand-badge">FM 91.3</div>
-					<div class="name">Rádio Efraim</div>
-					<div class="email">Igreja CristÃ£ Ministério Efraim<br><span>Conectando você a Jesus</span></div>
-				</div>
-				<nav class="nav-left">
-					<a href="#inicio" class="active"><span class="ion-ios-home-outline"></span> Início</a>
-					<a href="#programacao"><span class="ion-ios-clock-outline"></span> Programação</a>
-					<a href="#locutores"><span class="ion-ios-mic-outline"></span> Locutores</a>
-					<a href="#oracao"><span class="ion-ios-heart-outline"></span> Pedido de Oração</a>
-					<a href="#eventos"><span class="ion-ios-calendar-outline"></span> Eventos</a>
-					<a href="#quem-somos"><span class="ion-ios-people-outline"></span> Quem Somos</a>
-					<a href="#patrocinadores"><span class="ion-ios-star-outline"></span> Patrocinadores</a>
-					<a href="#contato"><span class="ion-ios-telephone-outline"></span> Contato</a>
-				</nav>
-			</div>
-		</aside>
-
-		<main class="content">
-			<!-- BUSCA -->
-			<section class="html search" aria-live="polite">
-				<div class="panel-card bounceInDown animated">
-					<h2 class="section-heading">Resultado da busca</h2>
-					<p class="search-summary">Termo pesquisado: <strong class="key"></strong></p>
-					<div id="search-results-list" class="search-results-list"></div>
-				</div>
-			</section>
-
-			<!-- INÃCIO -->
-			<section class="html inicio visible">
-				<div class="hero-brand fadeInDown animated">
-					<p class="hero-kicker">Igreja CristÃ£ Ministério Efraim</p>
-					<h1 class="hero-title">Rádio Efraim FM 91.3</h1>
-					<p class="hero-slogan">â€œConectando você a Jesusâ€</p>
-				</div>
-
-				<div class="radio-player-card fadeInUp animated" role="region" aria-label="Player de rÃ¡dio ao vivo">
-					<div class="player-top">
-						<span class="live-badge"><i class="live-dot"></i> AO VIVO • FM 91.3</span>
-						<span class="player-freq">Fortaleza - CE</span>
-					</div>
-					<div class="player-main">
-						<button type="button" id="btn-play-radio" class="play-btn" aria-label="Ouvir rÃ¡dio ao vivo">
-							<span class="ion-ios-play"></span>
-						</button>
-						<div class="player-info">
-							<div class="player-program">Programação Rádio Efraim FM 91.3</div>
-							<div id="player-status" class="player-status">Toque no play para ouvir ao vivo</div>
-						</div>
-					</div>
-					<div class="player-controls">
-						<button type="button" id="btn-mute-radio" class="volume-btn" aria-label="Silenciar ou ativar som">
-							<span class="ion-ios-volume-high"></span>
-						</button>
-						<input type="range" id="radio-volume" class="volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Volume do áudio">
-						<span id="volume-label" class="volume-label">80%</span>
-					</div>
-					<audio id="radio-stream" preload="none" data-stream-url=""></audio>
-				</div>
-
-				<div class="verse-card fadeInUp animated">
-					<div class="card-kicker"><span class="ion-ios-book-outline"></span> Versículo do Dia</div>
-					<blockquote class="verse-text">
-						“Jesus respondeu: Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai, a não ser por mim.”
-					</blockquote>
-					<div class="verse-ref">João 14:6</div>
-				</div>
-
-				<div class="quick-actions-card fadeInUp animated">
-					<h2 class="card-title">Acesso Rápido</h2>
-					<div class="quick-grid">
-						<button type="button" class="quick-btn js-listen-live">
-							<span class="ion-radio-waves"></span>
-							<span>Ouvir ao Vivo</span>
-						</button>
-						<a href="#oracao" class="quick-btn js-go-section" data-title="Pedido de Oração">
-							<span class="ion-ios-heart-outline"></span>
-							<span>Pedir Oração</span>
-						</a>
-						<a href="#contato" class="quick-btn js-go-section" data-title="Contato">
-							<span class="ion-ios-videocam-outline"></span>
-							<span>TV Efraim</span>
-						</a>
-						<a href="#quem-somos" class="quick-btn js-go-section" data-title="Quem Somos">
-							<span class="ion-ios-book-outline"></span>
-							<span>Bíblia Online</span>
-						</a>
-						<a href="#quem-somos" class="quick-btn js-go-section" data-title="Quem Somos">
-							<span class="ion-iphone"></span>
-							<span>App da Rádio</span>
-						</a>
-						<a href="#programacao" class="quick-btn js-go-section" data-title="Programação">
-							<span class="ion-ios-clock-outline"></span>
-							<span>Cultos &amp; Grade</span>
-						</a>
-					</div>
-
-					<div class="social-strip" aria-label="Canais e redes sociais">
-						<a href="#contato" class="social-pill js-go-section" data-title="Contato" aria-label="Facebook"><span class="ion-social-facebook"></span> Facebook</a>
-						<a href="#contato" class="social-pill js-go-section" data-title="Contato" aria-label="YouTube"><span class="ion-social-youtube"></span> YouTube</a>
-						<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="WhatsApp"><span class="ion-social-whatsapp"></span> WhatsApp</a>
-						<a href="#contato" class="social-pill js-go-section" data-title="Contato" aria-label="Instagram"><span class="ion-social-instagram"></span> Instagram</a>
-						<a href="#contato" class="social-pill js-go-section" data-title="Contato" aria-label="Telegram"><span class="ion-paper-airplane"></span> Telegram</a>
-						<a href="#contato" class="social-pill js-go-section" data-title="Contato" aria-label="SoundCloud"><span class="ion-ios-musical-notes"></span> SoundCloud</a>
-					</div>
-				</div>
-			</section>
-
-			<!-- PROGRAMAÃ‡ÃƒO -->
-			<section class="html programacao">
-				<div class="panel-card highlight-cultos fadeInDown animated">
-					<div class="card-kicker"><span class="ion-ios-location-outline"></span> Igreja CristÃ£ Ministério Efraim â€” Sede Messejana</div>
-					<h2 class="section-heading">HorÃ¡rios de Culto</h2>
-					<p class="section-sub">Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</p>
-					<div class="cultos-grid">
-						<div class="culto-box">
-							<div class="culto-day">Quartas e Sextas-feiras</div>
-							<div class="culto-hour">19h</div>
-							<div class="culto-desc">Culto da Palavra e Oração</div>
-						</div>
-						<div class="culto-box">
-							<div class="culto-day">Domingos</div>
-							<div class="culto-hour">9h â€¢ 16h â€¢ 18h30</div>
-							<div class="culto-desc">Cultos de AdOração e Culto da FamÃ­lia</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="panel-card fadeInUp animated">
-					<h2 class="section-heading">Grade da RÃ¡dio FM 91.3</h2>
-					<div class="tabs-list clearfix" role="tablist">
-						<a href="#" class="tab active" data-tab="seg-sex" role="tab">Seg a Sex</a>
-						<a href="#" class="tab" data-tab="sabado" role="tab">SÃ¡bado</a>
-						<a href="#" class="tab" data-tab="domingo" role="tab">Domingo</a>
-					</div>
-
-					<div class="schedule-panel active" data-panel="seg-sex">
-						<div class="schedule-row">
-							<div class="schedule-time">06:00</div>
-							<div class="schedule-info">
-								<div class="title">ManhÃ£ Efraim</div>
-								<div class="subject">Louvor, Oração e devocional para comeÃ§ar o dia</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">09:00</div>
-							<div class="schedule-info">
-								<div class="title">Conectando você a Jesus</div>
-								<div class="subject">MÃºsica cristÃ£, testemunhos e palavra de fÃ©</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">12:00</div>
-							<div class="schedule-info">
-								<div class="title">Palavra &amp; AdOração</div>
-								<div class="subject">Estudo bÃ­blico e seleÃ§Ã£o de louvores</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">15:00</div>
-							<div class="schedule-info">
-								<div class="title">Tarde Efraim</div>
-								<div class="subject">ParticipaÃ§Ã£o dos ouvintes e pedidos de Oração</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">19:00</div>
-							<div class="schedule-info">
-								<div class="title">Voz do MinistÃ©rio / Culto ao Vivo</div>
-								<div class="subject">Quartas e sextas: transmissÃ£o dos cultos da Sede</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">22:00</div>
-							<div class="schedule-info">
-								<div class="title">Noite de Paz FM 91.3</div>
-								<div class="subject">AdOração contÃ­nua e mensagens de esperanÃ§a</div>
-							</div>
-						</div>
-					</div>
-
-					<div class="schedule-panel" data-panel="sabado">
-						<div class="schedule-row">
-							<div class="schedule-time">07:00</div>
-							<div class="schedule-info">
-								<div class="title">Despertar em Oração</div>
-								<div class="subject">Clamor pela famÃ­lia e pela cidade</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">11:00</div>
-							<div class="schedule-info">
-								<div class="title">Louvor em FamÃ­lia</div>
-								<div class="subject">MÃºsicas edificantes para o fim de semana</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">16:00</div>
-							<div class="schedule-info">
-								<div class="title">GeraÃ§Ã£o Efraim na RÃ¡dio</div>
-								<div class="subject">Programação especial com foco nos jovens</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">20:00</div>
-							<div class="schedule-info">
-								<div class="title">Noite de AdOração</div>
-								<div class="subject">SeleÃ§Ã£o especial Rádio Efraim FM 91.3</div>
-							</div>
-						</div>
-					</div>
-
-					<div class="schedule-panel" data-panel="domingo">
-						<div class="schedule-row">
-							<div class="schedule-time">09:00</div>
-							<div class="schedule-info">
-								<div class="title">Culto da ManhÃ£ â€” Sede Messejana</div>
-								<div class="subject">Av. Gurgel do Amaral, 1272 â€¢ EspaÃ§o para crianÃ§as</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">13:00</div>
-							<div class="schedule-info">
-								<div class="title">Domingo de GraÃ§a</div>
-								<div class="subject">Louvores e reflexÃµes cristÃ£s</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">16:00</div>
-							<div class="schedule-info">
-								<div class="title">Culto da Tarde â€” Sede Messejana</div>
-								<div class="subject">AdOração e ministraÃ§Ã£o da Palavra</div>
-							</div>
-						</div>
-						<div class="schedule-row">
-							<div class="schedule-time">18:30</div>
-							<div class="schedule-info">
-								<div class="title">Culto da FamÃ­lia â€” Sede Messejana</div>
-								<div class="subject">Encontro para toda a famÃ­lia â€¢ Estacionamento no local</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- LOCUTORES -->
-			<section class="html locutores">
-				<div class="section-intro fadeInDown animated">
-					<h2 class="section-heading">Equipe e Locutores</h2>
-					<p class="section-sub">EspaÃ§o preparado para apresentar os locutores e comunicadores da Rádio Efraim FM 91.3.</p>
-				</div>
-
-				<div class="cards-grid two-col">
-					<article class="speaker-card fadeInUp animated">
-						<div class="speaker-photo" aria-hidden="true">
-							<span class="ion-ios-mic-outline"></span>
-						</div>
-						<div class="speaker-body">
-							<div class="speaker-slot">ManhÃ£ Efraim â€¢ 06h Ã s 09h</div>
-							<h3 class="speaker-name">Locutor(a) â€” HorÃ¡rio da ManhÃ£</h3>
-							<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.</p>
-						</div>
-					</article>
-
-					<article class="speaker-card fadeInUp animated">
-						<div class="speaker-photo" aria-hidden="true">
-							<span class="ion-ios-mic-outline"></span>
-						</div>
-						<div class="speaker-body">
-							<div class="speaker-slot">Conectando você a Jesus â€¢ 09h Ã s 12h</div>
-							<h3 class="speaker-name">Locutor(a) â€” Programação Diurna</h3>
-							<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.</p>
-						</div>
-					</article>
-
-					<article class="speaker-card fadeInUp animated">
-						<div class="speaker-photo" aria-hidden="true">
-							<span class="ion-ios-mic-outline"></span>
-						</div>
-						<div class="speaker-body">
-							<div class="speaker-slot">Tarde Efraim â€¢ 15h Ã s 19h</div>
-							<h3 class="speaker-name">Locutor(a) â€” HorÃ¡rio da Tarde</h3>
-							<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.</p>
-						</div>
-					</article>
-
-					<article class="speaker-card fadeInUp animated">
-						<div class="speaker-photo" aria-hidden="true">
-							<span class="ion-ios-mic-outline"></span>
-						</div>
-						<div class="speaker-body">
-							<div class="speaker-slot">GeraÃ§Ã£o Efraim &amp; Especiais</div>
-							<h3 class="speaker-name">Locutor(a) â€” Juventude e Noite</h3>
-							<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.</p>
-						</div>
-					</article>
-				</div>
-			</section>
-
-			<!-- PEDIDO DE ORAÃ‡ÃƒO -->
-			<section class="html oracao">
-				<div class="panel-card fadeInDown animated">
-					<div class="card-kicker"><span class="ion-ios-heart-outline"></span> IntercessÃ£o Ministério Efraim</div>
-					<h2 class="section-heading">Pedido de Oração</h2>
-					<p class="section-sub">Compartilhe sua causa conosco. Nossa equipe da Rádio Efraim FM 91.3 e a Igreja CristÃ£ Ministério Efraim estarÃ£o orando pela sua vida e famÃ­lia.</p>
-
-					<form id="prayer-form" class="efraim-form">
-						<div class="form-group">
-							<label for="prayer-name"><span class="ion-ios-person-outline"></span> Nome ou apelido</label>
-							<input id="prayer-name" type="text" placeholder="Como podemos chamar vocÃª?" required>
-						</div>
-						<div class="form-group">
-							<label for="prayer-city"><span class="ion-ios-location-outline"></span> Cidade / Bairro</label>
-							<input id="prayer-city" type="text" placeholder="Ex.: Messejana, Fortaleza - CE">
-						</div>
-						<div class="form-group form-group-stack">
-							<label for="prayer-message"><span class="ion-ios-chatbubble-outline"></span> Seu pedido de Oração</label>
-							<textarea id="prayer-message" rows="4" placeholder="Escreva aqui o motivo da sua Oração..." required></textarea>
-						</div>
-						<div class="form-actions">
-							<button type="submit" class="btn">Enviar Pedido de Oração</button>
-						</div>
+	<div class="mobile-wrap">
+		<div class="mobile clearfix">
+			<header class="header">
+				<span class="ion-ios-navicon pull-left" role="button" tabindex="0"
+					aria-label="Abrir menu"><i></i></span>
+				<span class="title">Início</span>
+				<span class="ion-ios-search pull-right" role="button" tabindex="0" aria-label="Buscar no site"></span>
+				<div class="search">
+					<form method="post">
+						<input type="search" placeholder="Buscar no site..." aria-label="Buscar no site">
 					</form>
+				</div>
+			</header>
 
-					<div id="prayer-feedback" class="prayer-feedback" role="status" aria-live="polite" hidden>
-						<div class="feedback-icon"><span class="ion-ios-checkmark-outline"></span></div>
-						<h3>Pedido recebido com carinho!</h3>
-						<p id="prayer-feedback-text">JÃ¡ estamos intercedendo por vocÃª. Que a paz de Jesus alcance o seu lar.</p>
-						<div class="feedback-actions">
-							<button type="button" id="btn-new-prayer" class="btn-outline">Enviar outro pedido</button>
-							<a id="btn-prayer-whatsapp" href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-								<span class="ion-social-whatsapp"></span> Enviar tambÃ©m pelo WhatsApp
+			<aside class="sidebar" aria-label="NavegaÃ§Ã£o principal">
+				<div class="sidebar-overlay"></div>
+				<div class="sidebar-content">
+					<div class="top-head">
+						<div class="brand-badge">FM 91.3</div>
+						<div class="name">Rádio Efraim</div>
+						<div class="email">Igreja CristÃ£ Ministério Efraim<br><span>Conectando você a Jesus</span>
+						</div>
+					</div>
+					<nav class="nav-left">
+						<a href="#inicio" class="active"><span class="ion-ios-home-outline"></span> Início</a>
+						<a href="#programacao"><span class="ion-ios-clock-outline"></span> Programação</a>
+						<a href="#locutores"><span class="ion-ios-mic-outline"></span> Locutores</a>
+						<a href="#oracao"><span class="ion-ios-heart-outline"></span> Pedido de Oração</a>
+						<a href="#eventos"><span class="ion-ios-calendar-outline"></span> Eventos</a>
+						<a href="#quem-somos"><span class="ion-ios-people-outline"></span> Quem Somos</a>
+						<a href="#patrocinadores"><span class="ion-ios-star-outline"></span> Patrocinadores</a>
+						<a href="#contato"><span class="ion-ios-telephone-outline"></span> Contato</a>
+						<a href="model1/index.html"><span class="ion-ios-telephone-outline"></span> Modelo v1</a>
+					</nav>
+				</div>
+			</aside>
+
+			<main class="content">
+				<!-- BUSCA -->
+				<section class="html search" aria-live="polite">
+					<div class="panel-card bounceInDown animated">
+						<h2 class="section-heading">Resultado da busca</h2>
+						<p class="search-summary">Termo pesquisado: <strong class="key"></strong></p>
+						<div id="search-results-list" class="search-results-list"></div>
+					</div>
+				</section>
+
+				<!-- INÃCIO -->
+				<section class="html inicio visible">
+					<div class="hero-brand fadeInDown animated">
+						<p class="hero-kicker">Igreja CristÃ£ Ministério Efraim</p>
+						<h1 class="hero-title">Rádio Efraim FM 91.3</h1>
+						<p class="hero-slogan">â€œConectando você a Jesusâ€</p>
+					</div>
+
+					<div class="radio-player-card fadeInUp animated" role="region"
+						aria-label="Player de rÃ¡dio ao vivo">
+						<div class="player-top">
+							<span class="live-badge"><i class="live-dot"></i> AO VIVO • FM 91.3</span>
+							<span class="player-freq">Fortaleza - CE</span>
+						</div>
+						<div class="player-main">
+							<button type="button" id="btn-play-radio" class="play-btn"
+								aria-label="Ouvir rÃ¡dio ao vivo">
+								<span class="ion-ios-play"></span>
+							</button>
+							<div class="player-info">
+								<div class="player-program">Programação Rádio Efraim FM 91.3</div>
+								<div id="player-status" class="player-status">Toque no play para ouvir ao vivo</div>
+							</div>
+						</div>
+						<div class="player-controls">
+							<button type="button" id="btn-mute-radio" class="volume-btn"
+								aria-label="Silenciar ou ativar som">
+								<span class="ion-ios-volume-high"></span>
+							</button>
+							<input type="range" id="radio-volume" class="volume-slider" min="0" max="1" step="0.05"
+								value="0.8" aria-label="Volume do áudio">
+							<span id="volume-label" class="volume-label">80%</span>
+						</div>
+						<audio id="radio-stream" preload="none" data-stream-url=""></audio>
+					</div>
+
+					<div class="verse-card fadeInUp animated">
+						<div class="card-kicker"><span class="ion-ios-book-outline"></span> Versículo do Dia</div>
+						<blockquote class="verse-text">
+							“Jesus respondeu: Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai, a não ser por
+							mim.”
+						</blockquote>
+						<div class="verse-ref">João 14:6</div>
+					</div>
+
+					<div class="quick-actions-card fadeInUp animated">
+						<h2 class="card-title">Acesso Rápido</h2>
+						<div class="quick-grid">
+							<button type="button" class="quick-btn js-listen-live">
+								<span class="ion-radio-waves"></span>
+								<span>Ouvir ao Vivo</span>
+							</button>
+							<a href="#oracao" class="quick-btn js-go-section" data-title="Pedido de Oração">
+								<span class="ion-ios-heart-outline"></span>
+								<span>Pedir Oração</span>
+							</a>
+							<a href="#contato" class="quick-btn js-go-section" data-title="Contato">
+								<span class="ion-ios-videocam-outline"></span>
+								<span>TV Efraim</span>
+							</a>
+							<a href="#quem-somos" class="quick-btn js-go-section" data-title="Quem Somos">
+								<span class="ion-ios-book-outline"></span>
+								<span>Bíblia Online</span>
+							</a>
+							<a href="#quem-somos" class="quick-btn js-go-section" data-title="Quem Somos">
+								<span class="ion-iphone"></span>
+								<span>App da Rádio</span>
+							</a>
+							<a href="#programacao" class="quick-btn js-go-section" data-title="Programação">
+								<span class="ion-ios-clock-outline"></span>
+								<span>Cultos &amp; Grade</span>
 							</a>
 						</div>
-					</div>
-				</div>
-			</section>
 
-			<!-- EVENTOS -->
-			<section class="html eventos">
-				<div class="panel-card highlight-cultos fadeInDown animated">
-					<div class="card-kicker"><span class="ion-ios-location-outline"></span> Sede da Igreja em Messejana</div>
-					<h2 class="section-heading">Agenda &amp; Eventos</h2>
-					<p class="section-sub">Todos os encontros acontecem na Sede: <strong>Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</strong>, com espaÃ§o para crianÃ§as e estacionamento no local.</p>
-				</div>
-
-				<div class="cards-grid two-col">
-					<article class="info-card fadeInUp animated">
-						<div class="event-badge">Todo Domingo â€¢ 9h, 16h e 18h30</div>
-						<h3>Cultos da FamÃ­lia</h3>
-						<p>Encontros de louvor, adOração e ministraÃ§Ã£o da Palavra para pais, filhos e visitantes na Sede em Messejana, com espaÃ§o dedicado para crianÃ§as.</p>
-					</article>
-
-					<article class="info-card fadeInUp animated">
-						<div class="event-badge">Quartas e Sextas â€¢ 19h</div>
-						<h3>Cultos da Semana</h3>
-						<p>ReuniÃµes de ensino bÃ­blico, busca espiritual e intercessÃ£o presencial na Av. Gurgel do Amaral, 1272, e sintonia pela FM 91.3.</p>
-					</article>
-
-					<article class="info-card fadeInUp animated">
-						<div class="event-badge">Juventude</div>
-						<h3>GeraÃ§Ã£o Efraim</h3>
-						<p>Encontros especiais de jovens voltados ao discipulado, comunhÃ£o, louvor e fortalecimento da fÃ© cristÃ£.</p>
-					</article>
-
-					<article class="info-card fadeInUp animated">
-						<div class="event-badge">Programação Anual</div>
-						<h3>Eventos Especiais</h3>
-						<p>ConferÃªncias, vigÃ­lias, aÃ§Ãµes evangelÃ­sticas e celebraÃ§Ãµes especiais realizadas ao longo do ano pelo Ministério Efraim.</p>
-					</article>
-				</div>
-			</section>
-
-			<!-- QUEM SOMOS -->
-			<section class="html quem-somos">
-				<div class="panel-card fadeInDown animated">
-					<div class="card-kicker"><span class="ion-radio-waves"></span> Nossa MissÃ£o</div>
-					<h2 class="section-heading">Igreja CristÃ£ Ministério Efraim &amp; Rádio Efraim FM 91.3</h2>
-					<p class="about-text">
-						Com o propÃ³sito de anunciar o Evangelho e levar esperanÃ§a a cada lar, a <strong>Rádio Efraim FM 91.3</strong> e a <strong>Igreja CristÃ£ Ministério Efraim</strong> caminham juntas sob o lema <strong>â€œConectando você a Jesusâ€</strong>.
-					</p>
-					<p class="about-text">
-						Nossa igreja sede estÃ¡ localizada em Messejana, Fortaleza - CE, oferecendo um ambiente acolhedor com <strong>espaÃ§o preparado para crianÃ§as</strong> e <strong>estacionamento no local</strong> para receber toda a sua famÃ­lia.
-					</p>
-				</div>
-
-				<div class="cards-grid two-col">
-					<div class="info-card fadeInUp animated">
-						<h3><span class="ion-ios-location-outline"></span> Sede em Messejana</h3>
-						<p>Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</p>
-						<p class="muted-note">EspaÃ§o para crianÃ§as e estacionamento no local.</p>
-					</div>
-
-					<div class="info-card fadeInUp animated">
-						<h3><span class="ion-ios-clock-outline"></span> Nossos Cultos</h3>
-						<p><strong>Quartas e Sextas:</strong> Ã s 19h</p>
-						<p><strong>Domingos:</strong> Ã s 9h, 16h e 18h30</p>
-					</div>
-
-					<div class="info-card fadeInUp animated">
-						<h3><span class="ion-ios-videocam-outline"></span> RÃ¡dio ao Vivo &amp; TV Efraim</h3>
-						<p>TransmissÃ£o contÃ­nua da Programação cristÃ£ na frequÃªncia 91.3 FM e conteÃºdos em vÃ­deo pela TV Efraim.</p>
-					</div>
-
-					<div class="info-card fadeInUp animated">
-						<h3><span class="ion-iphone"></span> Bíblia Online &amp; App da Rádio</h3>
-						<p>Recursos digitais pensados para vocÃª acompanhar a Palavra de Deus e ouvir a Rádio Efraim onde estiver.</p>
-					</div>
-				</div>
-			</section>
-
-			<!-- PATROCINADORES -->
-			<section class="html patrocinadores">
-				<div class="section-intro fadeInDown animated">
-					<h2 class="section-heading">Nossos Patrocinadores</h2>
-					<p class="section-sub">Empresas e apoiadores que contribuem para manter a Rádio Efraim FM 91.3 no ar conectando vidas a Jesus.</p>
-				</div>
-
-				<div class="cards-grid two-col">
-					<div class="sponsor-card fadeInUp animated">
-						<div class="sponsor-logo-slot">EspaÃ§o para Logo 01</div>
-						<h3>Patrocinador / Apoiador</h3>
-						<p>EspaÃ§o reservado para nome da empresa ou ministÃ©rio parceiro.</p>
-						<a href="#contato" class="sponsor-link js-go-section" data-title="Contato">Saiba mais <span class="ion-ios-arrow-right"></span></a>
-					</div>
-
-					<div class="sponsor-card fadeInUp animated">
-						<div class="sponsor-logo-slot">EspaÃ§o para Logo 02</div>
-						<h3>Patrocinador / Apoiador</h3>
-						<p>EspaÃ§o reservado para nome da empresa ou ministÃ©rio parceiro.</p>
-						<a href="#contato" class="sponsor-link js-go-section" data-title="Contato">Saiba mais <span class="ion-ios-arrow-right"></span></a>
-					</div>
-
-					<div class="sponsor-card fadeInUp animated">
-						<div class="sponsor-logo-slot">EspaÃ§o para Logo 03</div>
-						<h3>Patrocinador / Apoiador</h3>
-						<p>EspaÃ§o reservado para nome da empresa ou ministÃ©rio parceiro.</p>
-						<a href="#contato" class="sponsor-link js-go-section" data-title="Contato">Saiba mais <span class="ion-ios-arrow-right"></span></a>
-					</div>
-
-					<div class="sponsor-card sponsor-cta fadeInUp animated">
-						<div class="sponsor-logo-slot"><span class="ion-ios-star-outline"></span> Seja Parceiro</div>
-						<h3>Apoie a Rádio Efraim FM 91.3</h3>
-						<p>Divulgue sua marca e abenÃ§oe esta obra. Fale conosco pelo telefone (85) 99260-2351.</p>
-						<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer" class="sponsor-link">Falar no WhatsApp <span class="ion-social-whatsapp"></span></a>
-					</div>
-				</div>
-			</section>
-
-			<!-- CONTATO -->
-			<section class="html contato">
-				<div class="panel-card fadeInDown animated">
-					<div class="card-kicker"><span class="ion-ios-telephone-outline"></span> Fale Conosco</div>
-					<h2 class="section-heading">Contato &amp; Canais Oficiais</h2>
-					<div class="contact-list">
-						<div class="contact-item">
-							<span class="ion-ios-telephone-outline"></span>
-							<div>
-								<strong>Telefone / WhatsApp</strong>
-								<p><a href="tel:+5585992602351">(85) 99260-2351</a></p>
-							</div>
+						<div class="social-strip" aria-label="Canais e redes sociais">
+							<a href="#contato" class="social-pill js-go-section" data-title="Contato"
+								aria-label="Facebook"><span class="ion-social-facebook"></span> Facebook</a>
+							<a href="#contato" class="social-pill js-go-section" data-title="Contato"
+								aria-label="YouTube"><span class="ion-social-youtube"></span> YouTube</a>
+							<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer"
+								class="social-pill" aria-label="WhatsApp"><span class="ion-social-whatsapp"></span>
+								WhatsApp</a>
+							<a href="#contato" class="social-pill js-go-section" data-title="Contato"
+								aria-label="Instagram"><span class="ion-social-instagram"></span> Instagram</a>
+							<a href="#contato" class="social-pill js-go-section" data-title="Contato"
+								aria-label="Telegram"><span class="ion-paper-airplane"></span> Telegram</a>
+							<a href="#contato" class="social-pill js-go-section" data-title="Contato"
+								aria-label="SoundCloud"><span class="ion-ios-musical-notes"></span> SoundCloud</a>
 						</div>
-						<div class="contact-item">
-							<span class="ion-ios-location-outline"></span>
-							<div>
-								<strong>EndereÃ§o da Sede</strong>
-								<p>Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</p>
+					</div>
+				</section>
+
+				<!-- PROGRAMAÃ‡ÃƒO -->
+				<section class="html programacao">
+					<div class="panel-card highlight-cultos fadeInDown animated">
+						<div class="card-kicker"><span class="ion-ios-location-outline"></span> Igreja CristÃ£
+							Ministério Efraim â€” Sede Messejana</div>
+						<h2 class="section-heading">HorÃ¡rios de Culto</h2>
+						<p class="section-sub">Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</p>
+						<div class="cultos-grid">
+							<div class="culto-box">
+								<div class="culto-day">Quartas e Sextas-feiras</div>
+								<div class="culto-hour">19h</div>
+								<div class="culto-desc">Culto da Palavra e Oração</div>
 							</div>
-						</div>
-						<div class="contact-item">
-							<span class="ion-ios-people-outline"></span>
-							<div>
-								<strong>Estrutura</strong>
-								<p>EspaÃ§o para crianÃ§as e estacionamento no local</p>
+							<div class="culto-box">
+								<div class="culto-day">Domingos</div>
+								<div class="culto-hour">9h â€¢ 16h â€¢ 18h30</div>
+								<div class="culto-desc">Cultos de AdOração e Culto da FamÃ­lia</div>
 							</div>
 						</div>
 					</div>
-				</div>
 
-				<div class="panel-card fadeInUp animated">
-					<h3 class="card-title">Redes Sociais e Plataformas</h3>
-					<div class="social-grid">
-						<a href="#contato" class="social-card" aria-label="Facebook">
-							<span class="ion-social-facebook"></span>
-							<span>Facebook</span>
-						</a>
-						<a href="#contato" class="social-card" aria-label="YouTube">
-							<span class="ion-social-youtube"></span>
-							<span>YouTube</span>
-						</a>
-						<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="WhatsApp">
-							<span class="ion-social-whatsapp"></span>
-							<span>WhatsApp</span>
-						</a>
-						<a href="#contato" class="social-card" aria-label="Instagram">
-							<span class="ion-social-instagram"></span>
-							<span>Instagram</span>
-						</a>
-						<a href="#contato" class="social-card" aria-label="Telegram">
-							<span class="ion-paper-airplane"></span>
-							<span>Telegram</span>
-						</a>
-						<a href="#contato" class="social-card" aria-label="SoundCloud">
-							<span class="ion-ios-musical-notes"></span>
-							<span>SoundCloud</span>
-						</a>
+					<div class="panel-card fadeInUp animated">
+						<h2 class="section-heading">Grade da RÃ¡dio FM 91.3</h2>
+						<div class="tabs-list clearfix" role="tablist">
+							<a href="#" class="tab active" data-tab="seg-sex" role="tab">Seg a Sex</a>
+							<a href="#" class="tab" data-tab="sabado" role="tab">SÃ¡bado</a>
+							<a href="#" class="tab" data-tab="domingo" role="tab">Domingo</a>
+						</div>
+
+						<div class="schedule-panel active" data-panel="seg-sex">
+							<div class="schedule-row">
+								<div class="schedule-time">06:00</div>
+								<div class="schedule-info">
+									<div class="title">ManhÃ£ Efraim</div>
+									<div class="subject">Louvor, Oração e devocional para comeÃ§ar o dia</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">09:00</div>
+								<div class="schedule-info">
+									<div class="title">Conectando você a Jesus</div>
+									<div class="subject">MÃºsica cristÃ£, testemunhos e palavra de fÃ©</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">12:00</div>
+								<div class="schedule-info">
+									<div class="title">Palavra &amp; AdOração</div>
+									<div class="subject">Estudo bÃ­blico e seleÃ§Ã£o de louvores</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">15:00</div>
+								<div class="schedule-info">
+									<div class="title">Tarde Efraim</div>
+									<div class="subject">ParticipaÃ§Ã£o dos ouvintes e pedidos de Oração</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">19:00</div>
+								<div class="schedule-info">
+									<div class="title">Voz do MinistÃ©rio / Culto ao Vivo</div>
+									<div class="subject">Quartas e sextas: transmissÃ£o dos cultos da Sede</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">22:00</div>
+								<div class="schedule-info">
+									<div class="title">Noite de Paz FM 91.3</div>
+									<div class="subject">AdOração contÃ­nua e mensagens de esperanÃ§a</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="schedule-panel" data-panel="sabado">
+							<div class="schedule-row">
+								<div class="schedule-time">07:00</div>
+								<div class="schedule-info">
+									<div class="title">Despertar em Oração</div>
+									<div class="subject">Clamor pela famÃ­lia e pela cidade</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">11:00</div>
+								<div class="schedule-info">
+									<div class="title">Louvor em FamÃ­lia</div>
+									<div class="subject">MÃºsicas edificantes para o fim de semana</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">16:00</div>
+								<div class="schedule-info">
+									<div class="title">GeraÃ§Ã£o Efraim na RÃ¡dio</div>
+									<div class="subject">Programação especial com foco nos jovens</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">20:00</div>
+								<div class="schedule-info">
+									<div class="title">Noite de AdOração</div>
+									<div class="subject">SeleÃ§Ã£o especial Rádio Efraim FM 91.3</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="schedule-panel" data-panel="domingo">
+							<div class="schedule-row">
+								<div class="schedule-time">09:00</div>
+								<div class="schedule-info">
+									<div class="title">Culto da ManhÃ£ â€” Sede Messejana</div>
+									<div class="subject">Av. Gurgel do Amaral, 1272 â€¢ EspaÃ§o para crianÃ§as</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">13:00</div>
+								<div class="schedule-info">
+									<div class="title">Domingo de GraÃ§a</div>
+									<div class="subject">Louvores e reflexÃµes cristÃ£s</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">16:00</div>
+								<div class="schedule-info">
+									<div class="title">Culto da Tarde â€” Sede Messejana</div>
+									<div class="subject">AdOração e ministraÃ§Ã£o da Palavra</div>
+								</div>
+							</div>
+							<div class="schedule-row">
+								<div class="schedule-time">18:30</div>
+								<div class="schedule-info">
+									<div class="title">Culto da FamÃ­lia â€” Sede Messejana</div>
+									<div class="subject">Encontro para toda a famÃ­lia â€¢ Estacionamento no local</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- LOCUTORES -->
+				<section class="html locutores">
+					<div class="section-intro fadeInDown animated">
+						<h2 class="section-heading">Equipe e Locutores</h2>
+						<p class="section-sub">EspaÃ§o preparado para apresentar os locutores e comunicadores da Rádio
+							Efraim FM 91.3.</p>
 					</div>
 
-					<div class="extras-strip">
-						<span class="extra-tag"><i class="ion-radio-waves"></i> RÃ¡dio ao Vivo</span>
-						<span class="extra-tag"><i class="ion-ios-videocam-outline"></i> TV Efraim</span>
-						<span class="extra-tag"><i class="ion-ios-book-outline"></i> Bíblia Online</span>
-						<span class="extra-tag"><i class="ion-iphone"></i> App da Rádio Efraim</span>
+					<div class="cards-grid two-col">
+						<article class="speaker-card fadeInUp animated">
+							<div class="speaker-photo" aria-hidden="true">
+								<span class="ion-ios-mic-outline"></span>
+							</div>
+							<div class="speaker-body">
+								<div class="speaker-slot">ManhÃ£ Efraim â€¢ 06h Ã s 09h</div>
+								<h3 class="speaker-name">Locutor(a) â€” HorÃ¡rio da ManhÃ£</h3>
+								<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.
+								</p>
+							</div>
+						</article>
+
+						<article class="speaker-card fadeInUp animated">
+							<div class="speaker-photo" aria-hidden="true">
+								<span class="ion-ios-mic-outline"></span>
+							</div>
+							<div class="speaker-body">
+								<div class="speaker-slot">Conectando você a Jesus â€¢ 09h Ã s 12h</div>
+								<h3 class="speaker-name">Locutor(a) â€” Programação Diurna</h3>
+								<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.
+								</p>
+							</div>
+						</article>
+
+						<article class="speaker-card fadeInUp animated">
+							<div class="speaker-photo" aria-hidden="true">
+								<span class="ion-ios-mic-outline"></span>
+							</div>
+							<div class="speaker-body">
+								<div class="speaker-slot">Tarde Efraim â€¢ 15h Ã s 19h</div>
+								<h3 class="speaker-name">Locutor(a) â€” HorÃ¡rio da Tarde</h3>
+								<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.
+								</p>
+							</div>
+						</article>
+
+						<article class="speaker-card fadeInUp animated">
+							<div class="speaker-photo" aria-hidden="true">
+								<span class="ion-ios-mic-outline"></span>
+							</div>
+							<div class="speaker-body">
+								<div class="speaker-slot">GeraÃ§Ã£o Efraim &amp; Especiais</div>
+								<h3 class="speaker-name">Locutor(a) â€” Juventude e Noite</h3>
+								<p class="speaker-bio">EspaÃ§o pronto para foto, nome oficial e mensagem do comunicador.
+								</p>
+							</div>
+						</article>
 					</div>
-				</div>
-			</section>
+				</section>
 
-			<!-- RODAPÃ‰ -->
-			<footer class="site-footer">
-				<div class="footer-brand">Rádio Efraim FM 91.3 — Igreja Cristã Ministério Efraim</div>
-				<div class="footer-slogan">â€œConectando você a Jesusâ€</div>
-				<div class="footer-meta">Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE â€¢ <a href="tel:+5585992602351">(85) 99260-2351</a></div>
-				<div class="footer-socials" aria-label="Redes sociais no rodapÃ©">
-					<a href="#contato" class="js-go-section" data-title="Contato" aria-label="Facebook" title="Facebook"><span class="ion-social-facebook"></span></a>
-					<a href="#contato" class="js-go-section" data-title="Contato" aria-label="YouTube" title="YouTube"><span class="ion-social-youtube"></span></a>
-					<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><span class="ion-social-whatsapp"></span></a>
-					<a href="#contato" class="js-go-section" data-title="Contato" aria-label="Instagram" title="Instagram"><span class="ion-social-instagram"></span></a>
-					<a href="#contato" class="js-go-section" data-title="Contato" aria-label="Telegram" title="Telegram"><span class="ion-paper-airplane"></span></a>
-					<a href="#contato" class="js-go-section" data-title="Contato" aria-label="SoundCloud" title="SoundCloud"><span class="ion-ios-musical-notes"></span></a>
-				</div>
-			</footer>
-		</main>
+				<!-- PEDIDO DE ORAÃ‡ÃƒO -->
+				<section class="html oracao">
+					<div class="panel-card fadeInDown animated">
+						<div class="card-kicker"><span class="ion-ios-heart-outline"></span> IntercessÃ£o Ministério
+							Efraim</div>
+						<h2 class="section-heading">Pedido de Oração</h2>
+						<p class="section-sub">Compartilhe sua causa conosco. Nossa equipe da Rádio Efraim FM 91.3 e a
+							Igreja CristÃ£ Ministério Efraim estarÃ£o orando pela sua vida e famÃ­lia.</p>
 
-		<!-- ATALHO RÃPIDO (+) PARA PEDIDO DE ORAÃ‡ÃƒO -->
-		<div class="fab-wrap">
-			<a href="#oracao" class="fab-prayer" title="Pedido de Oração" aria-label="Atalho rÃ¡pido para Pedido de Oração">
-				<i class="ion-ios-plus-empty"></i>
-				<span class="fab-tooltip">Pedido de Oração</span>
-			</a>
+						<form id="prayer-form" class="efraim-form">
+							<div class="form-group">
+								<label for="prayer-name"><span class="ion-ios-person-outline"></span> Nome ou
+									apelido</label>
+								<input id="prayer-name" type="text" placeholder="Como podemos chamar vocÃª?" required>
+							</div>
+							<div class="form-group">
+								<label for="prayer-city"><span class="ion-ios-location-outline"></span> Cidade /
+									Bairro</label>
+								<input id="prayer-city" type="text" placeholder="Ex.: Messejana, Fortaleza - CE">
+							</div>
+							<div class="form-group form-group-stack">
+								<label for="prayer-message"><span class="ion-ios-chatbubble-outline"></span> Seu pedido
+									de Oração</label>
+								<textarea id="prayer-message" rows="4"
+									placeholder="Escreva aqui o motivo da sua Oração..." required></textarea>
+							</div>
+							<div class="form-actions">
+								<button type="submit" class="btn">Enviar Pedido de Oração</button>
+							</div>
+						</form>
+
+						<div id="prayer-feedback" class="prayer-feedback" role="status" aria-live="polite" hidden>
+							<div class="feedback-icon"><span class="ion-ios-checkmark-outline"></span></div>
+							<h3>Pedido recebido com carinho!</h3>
+							<p id="prayer-feedback-text">JÃ¡ estamos intercedendo por vocÃª. Que a paz de Jesus alcance
+								o seu lar.</p>
+							<div class="feedback-actions">
+								<button type="button" id="btn-new-prayer" class="btn-outline">Enviar outro
+									pedido</button>
+								<a id="btn-prayer-whatsapp" href="https://wa.me/5585992602351" target="_blank"
+									rel="noopener noreferrer" class="btn-whatsapp">
+									<span class="ion-social-whatsapp"></span> Enviar tambÃ©m pelo WhatsApp
+								</a>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- EVENTOS -->
+				<section class="html eventos">
+					<div class="panel-card highlight-cultos fadeInDown animated">
+						<div class="card-kicker"><span class="ion-ios-location-outline"></span> Sede da Igreja em
+							Messejana</div>
+						<h2 class="section-heading">Agenda &amp; Eventos</h2>
+						<p class="section-sub">Todos os encontros acontecem na Sede: <strong>Av. Gurgel do Amaral, 1272
+								â€” Messejana, Fortaleza - CE</strong>, com espaÃ§o para crianÃ§as e estacionamento no
+							local.</p>
+					</div>
+
+					<div class="cards-grid two-col">
+						<article class="info-card fadeInUp animated">
+							<div class="event-badge">Todo Domingo â€¢ 9h, 16h e 18h30</div>
+							<h3>Cultos da FamÃ­lia</h3>
+							<p>Encontros de louvor, adOração e ministraÃ§Ã£o da Palavra para pais, filhos e visitantes
+								na Sede em Messejana, com espaÃ§o dedicado para crianÃ§as.</p>
+						</article>
+
+						<article class="info-card fadeInUp animated">
+							<div class="event-badge">Quartas e Sextas â€¢ 19h</div>
+							<h3>Cultos da Semana</h3>
+							<p>ReuniÃµes de ensino bÃ­blico, busca espiritual e intercessÃ£o presencial na Av. Gurgel do
+								Amaral, 1272, e sintonia pela FM 91.3.</p>
+						</article>
+
+						<article class="info-card fadeInUp animated">
+							<div class="event-badge">Juventude</div>
+							<h3>GeraÃ§Ã£o Efraim</h3>
+							<p>Encontros especiais de jovens voltados ao discipulado, comunhÃ£o, louvor e fortalecimento
+								da fÃ© cristÃ£.</p>
+						</article>
+
+						<article class="info-card fadeInUp animated">
+							<div class="event-badge">Programação Anual</div>
+							<h3>Eventos Especiais</h3>
+							<p>ConferÃªncias, vigÃ­lias, aÃ§Ãµes evangelÃ­sticas e celebraÃ§Ãµes especiais realizadas ao
+								longo do ano pelo Ministério Efraim.</p>
+						</article>
+					</div>
+				</section>
+
+				<!-- QUEM SOMOS -->
+				<section class="html quem-somos">
+					<div class="panel-card fadeInDown animated">
+						<div class="card-kicker"><span class="ion-radio-waves"></span> Nossa MissÃ£o</div>
+						<h2 class="section-heading">Igreja CristÃ£ Ministério Efraim &amp; Rádio Efraim FM 91.3</h2>
+						<p class="about-text">
+							Com o propÃ³sito de anunciar o Evangelho e levar esperanÃ§a a cada lar, a <strong>Rádio
+								Efraim FM 91.3</strong> e a <strong>Igreja CristÃ£ Ministério Efraim</strong> caminham
+							juntas sob o lema <strong>â€œConectando você a Jesusâ€</strong>.
+						</p>
+						<p class="about-text">
+							Nossa igreja sede estÃ¡ localizada em Messejana, Fortaleza - CE, oferecendo um ambiente
+							acolhedor com <strong>espaÃ§o preparado para crianÃ§as</strong> e <strong>estacionamento no
+								local</strong> para receber toda a sua famÃ­lia.
+						</p>
+					</div>
+
+					<div class="cards-grid two-col">
+						<div class="info-card fadeInUp animated">
+							<h3><span class="ion-ios-location-outline"></span> Sede em Messejana</h3>
+							<p>Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</p>
+							<p class="muted-note">EspaÃ§o para crianÃ§as e estacionamento no local.</p>
+						</div>
+
+						<div class="info-card fadeInUp animated">
+							<h3><span class="ion-ios-clock-outline"></span> Nossos Cultos</h3>
+							<p><strong>Quartas e Sextas:</strong> Ã s 19h</p>
+							<p><strong>Domingos:</strong> Ã s 9h, 16h e 18h30</p>
+						</div>
+
+						<div class="info-card fadeInUp animated">
+							<h3><span class="ion-ios-videocam-outline"></span> RÃ¡dio ao Vivo &amp; TV Efraim</h3>
+							<p>TransmissÃ£o contÃ­nua da Programação cristÃ£ na frequÃªncia 91.3 FM e conteÃºdos em
+								vÃ­deo pela TV Efraim.</p>
+						</div>
+
+						<div class="info-card fadeInUp animated">
+							<h3><span class="ion-iphone"></span> Bíblia Online &amp; App da Rádio</h3>
+							<p>Recursos digitais pensados para vocÃª acompanhar a Palavra de Deus e ouvir a Rádio Efraim
+								onde estiver.</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- PATROCINADORES -->
+				<section class="html patrocinadores">
+					<div class="section-intro fadeInDown animated">
+						<h2 class="section-heading">Nossos Patrocinadores</h2>
+						<p class="section-sub">Empresas e apoiadores que contribuem para manter a Rádio Efraim FM 91.3
+							no ar conectando vidas a Jesus.</p>
+					</div>
+
+					<div class="cards-grid two-col">
+						<div class="sponsor-card fadeInUp animated">
+							<div class="sponsor-logo-slot">EspaÃ§o para Logo 01</div>
+							<h3>Patrocinador / Apoiador</h3>
+							<p>EspaÃ§o reservado para nome da empresa ou ministÃ©rio parceiro.</p>
+							<a href="#contato" class="sponsor-link js-go-section" data-title="Contato">Saiba mais <span
+									class="ion-ios-arrow-right"></span></a>
+						</div>
+
+						<div class="sponsor-card fadeInUp animated">
+							<div class="sponsor-logo-slot">EspaÃ§o para Logo 02</div>
+							<h3>Patrocinador / Apoiador</h3>
+							<p>EspaÃ§o reservado para nome da empresa ou ministÃ©rio parceiro.</p>
+							<a href="#contato" class="sponsor-link js-go-section" data-title="Contato">Saiba mais <span
+									class="ion-ios-arrow-right"></span></a>
+						</div>
+
+						<div class="sponsor-card fadeInUp animated">
+							<div class="sponsor-logo-slot">EspaÃ§o para Logo 03</div>
+							<h3>Patrocinador / Apoiador</h3>
+							<p>EspaÃ§o reservado para nome da empresa ou ministÃ©rio parceiro.</p>
+							<a href="#contato" class="sponsor-link js-go-section" data-title="Contato">Saiba mais <span
+									class="ion-ios-arrow-right"></span></a>
+						</div>
+
+						<div class="sponsor-card sponsor-cta fadeInUp animated">
+							<div class="sponsor-logo-slot"><span class="ion-ios-star-outline"></span> Seja Parceiro
+							</div>
+							<h3>Apoie a Rádio Efraim FM 91.3</h3>
+							<p>Divulgue sua marca e abenÃ§oe esta obra. Fale conosco pelo telefone (85) 99260-2351.</p>
+							<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer"
+								class="sponsor-link">Falar no WhatsApp <span class="ion-social-whatsapp"></span></a>
+						</div>
+					</div>
+				</section>
+
+				<!-- CONTATO -->
+				<section class="html contato">
+					<div class="panel-card fadeInDown animated">
+						<div class="card-kicker"><span class="ion-ios-telephone-outline"></span> Fale Conosco</div>
+						<h2 class="section-heading">Contato &amp; Canais Oficiais</h2>
+						<div class="contact-list">
+							<div class="contact-item">
+								<span class="ion-ios-telephone-outline"></span>
+								<div>
+									<strong>Telefone / WhatsApp</strong>
+									<p><a href="tel:+5585992602351">(85) 99260-2351</a></p>
+								</div>
+							</div>
+							<div class="contact-item">
+								<span class="ion-ios-location-outline"></span>
+								<div>
+									<strong>EndereÃ§o da Sede</strong>
+									<p>Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE</p>
+								</div>
+							</div>
+							<div class="contact-item">
+								<span class="ion-ios-people-outline"></span>
+								<div>
+									<strong>Estrutura</strong>
+									<p>EspaÃ§o para crianÃ§as e estacionamento no local</p>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="panel-card fadeInUp animated">
+						<h3 class="card-title">Redes Sociais e Plataformas</h3>
+						<div class="social-grid">
+							<a href="#contato" class="social-card" aria-label="Facebook">
+								<span class="ion-social-facebook"></span>
+								<span>Facebook</span>
+							</a>
+							<a href="#contato" class="social-card" aria-label="YouTube">
+								<span class="ion-social-youtube"></span>
+								<span>YouTube</span>
+							</a>
+							<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer"
+								class="social-card" aria-label="WhatsApp">
+								<span class="ion-social-whatsapp"></span>
+								<span>WhatsApp</span>
+							</a>
+							<a href="#contato" class="social-card" aria-label="Instagram">
+								<span class="ion-social-instagram"></span>
+								<span>Instagram</span>
+							</a>
+							<a href="#contato" class="social-card" aria-label="Telegram">
+								<span class="ion-paper-airplane"></span>
+								<span>Telegram</span>
+							</a>
+							<a href="#contato" class="social-card" aria-label="SoundCloud">
+								<span class="ion-ios-musical-notes"></span>
+								<span>SoundCloud</span>
+							</a>
+						</div>
+
+						<div class="extras-strip">
+							<span class="extra-tag"><i class="ion-radio-waves"></i> RÃ¡dio ao Vivo</span>
+							<span class="extra-tag"><i class="ion-ios-videocam-outline"></i> TV Efraim</span>
+							<span class="extra-tag"><i class="ion-ios-book-outline"></i> Bíblia Online</span>
+							<span class="extra-tag"><i class="ion-iphone"></i> App da Rádio Efraim</span>
+						</div>
+					</div>
+				</section>
+
+				<!-- RODAPÃ‰ -->
+				<footer class="site-footer">
+					<div class="footer-brand">Rádio Efraim FM 91.3 — Igreja Cristã Ministério Efraim</div>
+					<div class="footer-slogan">â€œConectando você a Jesusâ€</div>
+					<div class="footer-meta">Av. Gurgel do Amaral, 1272 â€” Messejana, Fortaleza - CE â€¢ <a
+							href="tel:+5585992602351">(85) 99260-2351</a></div>
+					<div class="footer-socials" aria-label="Redes sociais no rodapÃ©">
+						<a href="#contato" class="js-go-section" data-title="Contato" aria-label="Facebook"
+							title="Facebook"><span class="ion-social-facebook"></span></a>
+						<a href="#contato" class="js-go-section" data-title="Contato" aria-label="YouTube"
+							title="YouTube"><span class="ion-social-youtube"></span></a>
+						<a href="https://wa.me/5585992602351" target="_blank" rel="noopener noreferrer"
+							aria-label="WhatsApp" title="WhatsApp"><span class="ion-social-whatsapp"></span></a>
+						<a href="#contato" class="js-go-section" data-title="Contato" aria-label="Instagram"
+							title="Instagram"><span class="ion-social-instagram"></span></a>
+						<a href="#contato" class="js-go-section" data-title="Contato" aria-label="Telegram"
+							title="Telegram"><span class="ion-paper-airplane"></span></a>
+						<a href="#contato" class="js-go-section" data-title="Contato" aria-label="SoundCloud"
+							title="SoundCloud"><span class="ion-ios-musical-notes"></span></a>
+					</div>
+				</footer>
+			</main>
+
+			<!-- ATALHO RÃPIDO (+) PARA PEDIDO DE ORAÃ‡ÃƒO -->
+			<div class="fab-wrap">
+				<a href="#oracao" class="fab-prayer" title="Pedido de Oração"
+					aria-label="Atalho rÃ¡pido para Pedido de Oração">
+					<i class="ion-ios-plus-empty"></i>
+					<span class="fab-tooltip">Pedido de Oração</span>
+				</a>
+			</div>
 		</div>
 	</div>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="script.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script src="script.js"></script>
 </body>
+
 </html>
-
-
